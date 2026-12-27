@@ -8,6 +8,17 @@ Au 1ᵉʳ janvier 2027, **134 personnes sur 500** répondent aux critères de re
 
 [Voir le tableau de bord](#tableau-de-bord) · [Comprendre le score](#calcul-du-score) · [Installer le projet](#installation) · [Consulter les limites](#limites)
 
+## 🚀 Démonstration interactive
+
+[![Accéder au Dashboard](https://img.shields.io/badge/Accéder_au_Dashboard-6345EC?style=for-the-badge&logo=plotly&logoColor=white)](https://saif508.github.io/OncoRelance/)
+
+Explorez les indicateurs de participation, filtrez les données
+par ville et par type de dépistage et découvrez le système
+de priorisation des relances.
+
+Cette démonstration interactive repose sur 500 profils fictifs
+et ne nécessite aucune installation.
+
 ## Pourquoi j’ai choisi ce sujet
 
 La prévention du cancer est un sujet qui me tient particulièrement à cœur. À travers ce projet, j’ai voulu mettre ce que j’apprends en data au service d’une cause qui me semble essentielle. Parler du cancer reste parfois tabou. C’est justement pour cela que je voulais mettre en lumière l’importance du dépistage. Pour de nombreux cancers, un diagnostic précoce augmente les chances de guérison et peut permettre des traitements moins lourds.
@@ -36,9 +47,30 @@ Sur les **500 personnes invitées**, 213 ont un dépistage enregistré, soit **4
 | Colorectal | 250 | 84 | 33,6 % | 74 |
 | **Ensemble** | **500** | **213** | **42,6 %** | **134** |
 
-### Trois analyses qui ont guidé mes choix
+### Les 7 questions métier explorées en SQL
 
-Les [sept questions métier](sql/analyses.sql) couvrent la participation globale, les parcours, les villes, les canaux, les volumes mensuels, les relances cumulées et le classement par ancienneté.
+Avant de construire mon algorithme de scoring et mon tableau de bord,
+j’ai cherché à comprendre les comportements de participation et à
+identifier les leviers de relance à travers sept questions métier.
+
+| N° | Question métier | Principaux résultats |
+|:--:|---|---|
+| 1 | Quel est le taux de participation global aux campagnes de dépistage ? | 42,6 % de participation, soit 213 personnes sur 500. |
+| 2 | Quel type de dépistage présente le meilleur taux de participation ? | 51,6 % pour le sein contre 33,6 % pour le colorectal. |
+| 3 | Quelles sont les cinq villes présentant les taux de participation les plus faibles parmi celles comptant au moins 20 personnes invitées ? | Paris (27,69 %), Strasbourg (28,57 %), Lille (32,43 %), Lyon (36 %) et Marseille (36,07 %). |
+| 4 | Quel canal de dernière invitation est associé au meilleur taux de participation ? | E-mail (50,31 %), SMS (44,54 %) et courrier (35,91 %). |
+| 5 | Comment évolue le nombre d’invitations au fil des mois ? | 2 000 invitations en 2026, avec un pic en mars (179) et un minimum en avril (150). |
+| 6 | Combien de personnes restent sans dépistage malgré au moins deux relances ? | 272 personnes, avec une moyenne de 6,37 relances. |
+| 7 | Quelles sont les personnes sans dépistage dont le dernier contact est le plus ancien ? | Jusqu’à 289 jours sans contact pour la première personne du classement. |
+
+Toutes les requêtes SQL sont disponibles dans le fichier
+[Consulter les analyses SQL](sql/analyses.sql).
+
+### Comment ces analyses ont guidé mes choix
+
+Parmi ces sept analyses, trois ont particulièrement influencé
+la conception du tableau de bord et la construction de mon
+algorithme de priorisation.
 
 - **Question 2 — Quel parcours présente le taux de participation le plus élevé ?** À nombre d’invités égal, l’écart atteint 18 points en faveur du parcours sein. J’ai donc intégré un graphique comparatif et un filtre par dépistage.
 - **Question 4 — Que constate-t-on selon le canal de la dernière invitation ?** La participation observée atteint 50,31 % pour l’e-mail, 44,54 % pour le SMS et 35,91 % pour le courrier. Comme une personne peut avoir reçu plusieurs invitations, je ne retiens que la dernière pour éviter de la compter dans plusieurs canaux. Cette comparaison ne permet pas d’attribuer la participation au dernier message.
