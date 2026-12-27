@@ -1,0 +1,12 @@
+# Environnement virtuel
+.venv/
+
+# Identifiants confidentiels
+.env
+
+# Fichiers temporaires Python
+__pycache__/
+*.pyc
+
+# Configuration locale VS Code
+.vscode/

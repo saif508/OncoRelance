@@ -1,0 +1,30 @@
+Table personnes {
+  id_personne int [pk, increment]
+  ville varchar(100) [not null]
+  code_commune varchar(5) [not null]
+}
+
+Table campagnes {
+  id_campagne int [pk, increment]
+  nom_campagne varchar(150) [not null]
+  type_depistage varchar(50) [not null]
+  date_debut date [not null]
+}
+
+Table invitations {
+  id_invitation int [pk, increment]
+  id_personne int [not null]
+  id_campagne int [not null]
+  date_invitation date [not null]
+  date_derniere_relance date
+  nombre_relances int [not null, default: 0]
+  date_depistage date
+  canal varchar(50) [not null]
+
+  indexes {
+    (id_personne, id_campagne) [unique]
+  }
+}
+
+Ref: invitations.id_personne > personnes.id_personne
+Ref: invitations.id_campagne > campagnes.id_campagne
